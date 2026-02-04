@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Be My Valentine</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="falling-items" aria-hidden="true"></div>
+
+    <main class="card">
+      <section id="phase-1" class="phase active" aria-live="polite">
+        <h1>Will you be my Valentine?</h1>
+        <p class="subtitle">I made this with all my love, just for you.</p>
+        <div class="button-row">
+          <button class="btn yes" id="yes-btn">Yes</button>
+          <button class="btn no" id="no-btn">No</button>
+        </div>
+        <p class="helper">(Psst... the no button is a little shy.)</p>
+      </section>
+
+      <section id="phase-2" class="phase" aria-live="polite">
+        <h2>How much do I love you?</h2>
+        <p class="subtitle">Try to measure it... if you can.</p>
+        <div class="love-meter">
+          <input
+            type="range"
+            id="love-slider"
+            min="0"
+            max="100"
+            value="15"
+          />
+          <div class="meter-output" id="meter-output">So much already ✨</div>
+        </div>
+        <p class="love-note" id="love-note">I love you more than this bar can show.</p>
+        <button class="btn next" id="next-btn">Next</button>
+      </section>
+
+      <section id="phase-3" class="phase" aria-live="polite">
+        <h2>My Sweetest Love,</h2>
+        <p class="message">
+          Every heartbeat, every smile, every day with you feels like a new
+          reason to be grateful. You are my cozy place, my brightest spark, and
+          my favorite person in every room. I want to keep choosing you, again
+          and again, forever and always.
+        </p>
+        <p class="message highlight">Will you be my forever Valentine?</p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

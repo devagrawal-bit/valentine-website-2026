@@ -1,0 +1,178 @@
+:root {
+  color-scheme: only light;
+  --pink-100: #fff0f6;
+  --pink-200: #ffd6e7;
+  --pink-300: #ffb3d9;
+  --pink-400: #ff8dc7;
+  --pink-500: #ff5aad;
+  --pink-700: #c2185b;
+  --white: #ffffff;
+  --shadow: 0 18px 40px rgba(194, 24, 91, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, var(--pink-100), var(--pink-200));
+  color: var(--pink-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.card {
+  width: min(520px, 90vw);
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 28px;
+  padding: 40px 36px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  position: relative;
+  z-index: 2;
+  backdrop-filter: blur(6px);
+}
+
+.phase {
+  display: none;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.phase.active {
+  display: flex;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 1rem;
+  color: #a73562;
+}
+
+.button-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  position: relative;
+  height: 56px;
+}
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 14px 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 10px 20px rgba(255, 90, 173, 0.3);
+}
+
+.btn.yes {
+  background: var(--pink-500);
+  color: var(--white);
+}
+
+.btn.no {
+  background: var(--pink-300);
+  color: var(--pink-700);
+  position: absolute;
+  left: 55%;
+  top: 0;
+}
+
+.btn.next {
+  background: var(--pink-500);
+  color: var(--white);
+  margin: 0 auto;
+}
+
+.btn:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.helper {
+  font-size: 0.9rem;
+  color: #b54c78;
+}
+
+.love-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--pink-500);
+}
+
+.meter-output {
+  font-weight: 600;
+  color: var(--pink-700);
+}
+
+.love-note {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #b13b6d;
+}
+
+.message {
+  margin: 0;
+  line-height: 1.6;
+  font-size: 1.05rem;
+}
+
+.message.highlight {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--pink-500);
+}
+
+.falling-items {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.falling-item {
+  position: absolute;
+  top: -10vh;
+  font-size: clamp(18px, 2vw, 28px);
+  animation: fall linear infinite;
+  opacity: 0.85;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+  }
+  100% {
+    transform: translateY(120vh) rotate(360deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 30px 24px;
+  }
+
+  h1,
+  h2 {
+    font-size: 1.6rem;
+  }
+}
